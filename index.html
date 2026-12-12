@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Profit Calculator</title>
+</head>
+<body>
+  <h1>Product Profit Calculator</h1>
+  <p>Calculate your profit per product.</p>
+
+  <label>Selling Price ($)</label>
+  <input type="number" id="sellingPrice" placeholder="0.00" step="0.01">
+
+  <label>Product Cost ($)</label>
+  <input type="number" id="productCost" placeholder="0.00" step="0.01">
+
+  <label>Platform Fee ($)</label>
+  <input type="number" id="platformFee" placeholder="0.00" step="0.01">
+
+  <label>Shipping Cost ($)</label>
+  <input type="number" id="shippingCost" placeholder="0.00" step="0.01">
+
+  <label>Packaging Cost ($)</label>
+  <input type="number" id="packagingCost" placeholder="0.00" step="0.01">
+
+  <h2>Results</h2>
+  <p>Total Cost: $<span id="totalCost">0.00</span></p>
+  <p>Profit: $<span id="profit">0.00</span></p>
+  <p>Profit Margin: <span id="margin">0.00</span>%</p>
+
+  <button id="clearButton">Clear</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
