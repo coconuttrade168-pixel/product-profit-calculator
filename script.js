@@ -1,15 +1,40 @@
 
+// 1. Read money inputs and convert them into cents
 function getMoney(id) {
   const value = Number(document.getElementById(id).value);
-  if (!Number.isFinite(value) || value < 0) return 0;
+
+  if (!Number.isFinite(value) || value < 0) {
+    return 0;
+  }
+
   return Math.round(value * 100);
 }
 
+// 2. Format cents as dollars
 function formatMoney(cents) {
   return (cents / 100).toFixed(2);
 }
 
+// 3. Platform settings
+const platformSettings = {
+  manual: {
+    name: "Manual"
+  },
+  amazon: {
+    name: "Amazon"
+  },
+  walmart: {
+    name: "Walmart"
+  },
+  tiktok: {
+    name: "TikTok Shop"
+  }
+};
+
+// 4. Main calculation
 function calculateProfit() {
+  const platform = document.getElementById("platform").value;
+
   const sellingPrice = getMoney("sellingPrice");
   const productCost = getMoney("productCost");
   const platformFee = getMoney("platformFee");
@@ -32,14 +57,23 @@ function calculateProfit() {
     formatMoney(totalCost);
 
   const profitElement = document.getElementById("profit");
+
   profitElement.textContent = formatMoney(profit);
 
-  profitElement.style.color = profit >= 0 ? "green" : "red";
+  profitElement.style.color =
+    profit >= 0 ? "green" : "red";
 
   document.getElementById("margin").textContent =
     margin.toFixed(2);
+
+  // Update selected platform information
+  const selectedPlatform = platformSettings[platform];
+
+  document.getElementById("platform").title =
+    "Selected platform: " + selectedPlatform.name;
 }
 
+// 5. Listen for changes
 const inputIds = [
   "sellingPrice",
   "productCost",
@@ -49,15 +83,28 @@ const inputIds = [
 ];
 
 inputIds.forEach(id => {
-  document.getElementById(id).addEventListener("input", calculateProfit);
+  document.getElementById(id).addEventListener(
+    "input",
+    calculateProfit
+  );
 });
 
+// Listen for platform selection
+document.getElementById("platform").addEventListener(
+  "change",
+  calculateProfit
+);
+
+// 6. Clear all inputs
 document.getElementById("clearButton").addEventListener("click", () => {
   inputIds.forEach(id => {
     document.getElementById(id).value = "";
   });
 
+  document.getElementById("platform").value = "manual";
+
   calculateProfit();
 });
 
+// Initial calculation
 calculateProfit();
